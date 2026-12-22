@@ -1,0 +1,32 @@
+name: Publicar assets faltantes
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar assets do repositório anterior e conferir manifest
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/mk-audiovisual/controle-de-refeicoes/main"
+          for f in manifest.json icon-180.png icon-192.png icon-512.png icon-maskable-512.png mk-face-auth.js tutorial-refeicoes.mp4; do
+            curl -fsSL "$base/$f" -o "$f"
+          done
+          sed -i 's#/controle-de-refeicoes/#/refeicoes-novo/#g' manifest.json
+          python3 -m json.tool manifest.json
+          grep -q '"/refeicoes-novo/"' manifest.json
+          if grep -q 'controle-de-refeicoes' manifest.json; then echo 'manifest ainda aponta para o repo antigo'; exit 1; fi
+          ls -l manifest.json icon-180.png icon-192.png icon-512.png icon-maskable-512.png mk-face-auth.js tutorial-refeicoes.mp4 index.html sw.js
+          git diff --exit-code -- index.html sw.js
+      - name: Commitar somente os assets
+        run: |
+          set -euo pipefail
+          git config user.name "mk-audiovisual"
+          git config user.email "mk-audiovisual@users.noreply.github.com"
+          git add manifest.json icon-180.png icon-192.png icon-512.png icon-maskable-512.png mk-face-auth.js tutorial-refeicoes.mp4
+          git diff --cached --stat
+          git commit -m "Publicar assets faltantes: manifest, icones, face-auth e tutorial"
+          git push
