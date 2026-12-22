@@ -182,6 +182,17 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
 #v6NovaVersao.mostrar{display:block}
 #v6NovaVersao button{width:100%;min-height:52px;margin-top:10px;border-radius:14px;background:linear-gradient(90deg,#ea580c,#f59e0b);color:#fff;font-weight:900;font-size:16px;cursor:pointer;border:none}
 </style>
+
+<style id="v23-nome-selecionado-css">
+/* v23: nome clicado fica MARCADO DE AZUL e visível na lista; só some
+   depois que o pedido é enviado. CSS próprio com !important porque a
+   marcação antiga (classes dinâmicas) deixava o texto invisível no celular. */
+#orderNamesList .order-name-btn{display:block;width:100%;text-align:left;padding:12px;border-radius:12px;border:2px solid #cbd5e1;background:#ffffff;color:#1e293b;font-size:14px;font-weight:800;cursor:pointer;opacity:1;visibility:visible}
+#orderNamesList .order-name-btn.is-selected{background:#2563eb !important;color:#ffffff !important;border-color:#1d4ed8 !important;box-shadow:0 6px 16px rgba(37,99,235,.35);opacity:1 !important;visibility:visible !important}
+#orderNamesList .order-name-btn.is-selected .order-name-check{color:#ffffff !important;font-weight:900}
+#simple29 .s29-name.is-selected{background:#2563eb !important;color:#ffffff !important;border-color:#1d4ed8 !important;box-shadow:0 6px 16px rgba(37,99,235,.35);opacity:1 !important;visibility:visible !important}
+#simple29 .s29-name.is-selected .s29-name-check{color:#ffffff !important;font-weight:900}
+</style>
 </head>
 <body class="text-slate-800 antialiased pb-16">
 <script>/* MK login-digitavel: abertura NUNCA espera a Central e NUNCA rouba foco.
@@ -269,7 +280,7 @@ try{obs=new MutationObserver(function(){tentar()});
 @keyframes mkspin{to{transform:rotate(360deg)}}
 </style>
 <div id="mk-gate" role="dialog" aria-label="Acesso restrito">
-  <div title="Versão do sistema" style="position:fixed;top:12px;right:12px;z-index:1;padding:3px 10px;border-radius:9999px;background:#fbbf24;color:#0f172a;border:1px solid #fde68a;font-size:12px;font-weight:900;letter-spacing:.02em">v22</div>
+  <div title="Versão do sistema" style="position:fixed;top:12px;right:12px;z-index:1;padding:3px 10px;border-radius:9999px;background:#fbbf24;color:#0f172a;border:1px solid #fde68a;font-size:12px;font-weight:900;letter-spacing:.02em">v23</div>
   <div class="mk-box" id="mk-gate-check">
     <div class="mk-logo">🔒</div>
     <h1>Verificando acesso...</h1>
@@ -512,7 +523,7 @@ try { main(); } catch(e){ try { liberar(); } catch(e2){} }
                 <div>
                     <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight flex items-center gap-2">
                         <span>Controle de Refeições</span>
-                        <span id="seloVersaoTopo" title="Versão do sistema" class="shrink-0 px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] sm:text-xs font-black tracking-wide shadow-sm">v22</span>
+                        <span id="seloVersaoTopo" title="Versão do sistema" class="shrink-0 px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] sm:text-xs font-black tracking-wide shadow-sm">v23</span>
                         <button type="button" id="v4SyncBadge" title="Atualizar agora" onclick="if(window.__refSbCycle)window.__refSbCycle()" class="shrink-0 px-2 py-0.5 rounded-full bg-slate-700 text-slate-100 border border-slate-500 text-[11px] sm:text-xs font-bold tracking-wide shadow-sm cursor-pointer">🔄 Atualizando…</button>
                     </h1>
                     <p class="text-xs text-slate-300">
@@ -1160,7 +1171,7 @@ try { main(); } catch(e){ try { liberar(); } catch(e2){} }
     <!-- Sincronização com o banco de dados (Supabase): roda em paralelo
          com o Google Drive, que continua como reserva até testar. -->
     <div id="refSbBar" class="max-w-7xl mx-auto px-4 pb-4 text-center">
-      <span id="refSbStatus" class="text-[11px] text-slate-500"></span> <span class="text-[11px] font-bold text-slate-500">v22</span>
+      <span id="refSbStatus" class="text-[11px] text-slate-500"></span> <span class="text-[11px] font-bold text-slate-500">v23</span>
       <span class="inline-flex gap-3 ml-1">
         <button id="btnRefSbSyncNow" type="button" class="text-[11px] font-bold text-slate-500 hover:text-slate-600 underline cursor-pointer">Sincronizar agora</button>
       </span>
@@ -4434,7 +4445,7 @@ try { main(); } catch(e){ try { liberar(); } catch(e2){} }
           if(list){
             list.innerHTML = pending.map(function(n){
               var on = n === curName;
-              return '<button type="button" data-n="'+escapeHtml(n)+'" onclick="orderPickName(this.dataset.n)" class="text-left p-3 rounded-xl border text-sm font-extrabold cursor-pointer '+(on ? "border-orange-600 bg-orange-600 text-white" : "border-slate-300 bg-white text-slate-800")+'">'+escapeHtml(n)+'</button>';
+              return '<button type="button" data-n="'+escapeHtml(n)+'" aria-pressed="'+(on ? "true" : "false")+'" onclick="orderPickName(this.dataset.n)" class="order-name-btn'+(on ? " is-selected" : "")+'">'+(on ? '<span class="order-name-check">✓ </span>' : '')+escapeHtml(n)+'</button>';
             }).join("");
           }
           var count = document.getElementById("orderNamesCount");
@@ -4805,7 +4816,8 @@ try { main(); } catch(e){ try { liberar(); } catch(e2){} }
     var names = availableNames().filter(function(n){ return (!q || normName(n).indexOf(q) !== -1) && !(hideVr && window.__vrOf && window.__vrOf(n)); });
     box.innerHTML = names.map(function(n){
       var vr = (window.__vrOf && window.__vrOf(n)) ? ' <span style="display:inline-block;padding:1px 7px;border-radius:9999px;background:#e0f2fe;color:#075985;font-size:10px;font-weight:900;vertical-align:middle">VR</span>' : '';
-      return '<button type="button" class="s29-name" data-n="' + escapeHtml(n) + '" onclick="s29PickName(this.dataset.n)">' + escapeHtml(n) + vr + '</button>';
+      var on29 = (typeof selName !== "undefined" && selName === n);
+      return '<button type="button" class="s29-name' + (on29 ? ' is-selected' : '') + '" aria-pressed="' + (on29 ? 'true' : 'false') + '" data-n="' + escapeHtml(n) + '" onclick="s29PickName(this.dataset.n)">' + (on29 ? '<span class="s29-name-check">✓ </span>' : '') + escapeHtml(n) + vr + '</button>';
     }).join("");
     var done = $("s29AllDone");
     if(done) done.classList.toggle("hidden", !(availableNames().length === 0));
@@ -4871,6 +4883,7 @@ try { main(); } catch(e){ try { liberar(); } catch(e2){} }
     $("s29NoBeans").checked = false;
     try { $("s29NoBeans").checked = !!noBeansOf(canonicalPersonName(name) || name); } catch(e){}
     renderOrderBox();
+    s29RenderNames(); /* v23: marca o nome de azul na lista, sem sumir */
     $("s29OrderBox").classList.remove("hidden");
     $("s29OrderBox").scrollIntoView({ behavior:"smooth", block:"start" });
   };
@@ -4901,7 +4914,7 @@ try { main(); } catch(e){ try { liberar(); } catch(e2){} }
   window.s29PickDish = function(d){ selDish = d; renderOrderBox(); };
   window.s29ToggleSide = function(s){ selSides[s] = !selSides[s]; renderOrderBox(); };
   window.s29PickKind = function(k){ selKind = k === "lanche" ? "lanche" : "marmita"; renderOrderBox(); };
-  window.s29Cancel = function(){ selName = ""; $("s29OrderBox").classList.add("hidden"); };
+  window.s29Cancel = function(){ selName = ""; $("s29OrderBox").classList.add("hidden"); s29RenderNames(); };
   window.s29Submit = function(){
     if(!selName) return;
     if(hasOrdered(selName)){ showToast(selName + " já pediu nesta refeição.", "⚠️"); s29Cancel(); renderSimple(); return; }
@@ -6589,7 +6602,7 @@ try { main(); } catch(e){ try { liberar(); } catch(e2){} }
       <div class="max-w-lg mx-auto bg-white rounded-2xl shadow p-5 space-y-4">
         <div class="text-center">
           <div class="text-3xl">🍱</div>
-          <h1 class="text-lg font-extrabold text-slate-800">Faça seu pedido <span title="Versão do sistema" class="align-middle px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] font-black">v22</span></h1>
+          <h1 class="text-lg font-extrabold text-slate-800">Faça seu pedido <span title="Versão do sistema" class="align-middle px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] font-black">v23</span></h1>
           <p id="orderPageTitle" class="text-sm text-slate-500">Escolha seu nome e o que você quer comer.</p>
         </div>
         <div id="orderNamesWrap">
