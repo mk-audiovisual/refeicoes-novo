@@ -1,6 +1,6 @@
-/* Controle de Refeições (novo) — Service Worker v23 */
-var CACHE = "refeicoes-novo-v23";
-var FILES = ["./", "index.html","mk-face-auth.js", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-180.png", "tutorial-refeicoes.mp4"];
+/* Controle de Refeições (novo) — Service Worker v24 */
+var CACHE = "refeicoes-novo-v24";
+var FILES = ["./", "index.html","manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-180.png", "tutorial-refeicoes.mp4"];
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE)

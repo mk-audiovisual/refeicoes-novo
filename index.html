@@ -195,324 +195,8 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
 </style>
 </head>
 <body class="text-slate-800 antialiased pb-16">
-<script>/* MK login-digitavel: abertura NUNCA espera a Central e NUNCA rouba foco.
- Sem setInterval: aplica uma vez, no DOMContentLoaded e por MutationObserver
- curto somente ate a tela assentar. So escreve style se mudar de verdade.
- Trava real (cache/resposta travado=true), senha, facial e permissoes intactos.
- Cliente ?contrato= sem login. */
-(function(){var CODIGOS=["refeicoes"];
-function ls(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
-function cacheTravado(){for(var i=0;i<CODIGOS.length;i++){var c=CODIGOS[i],t=ls("mk-trava-"+c);
- if(t&&t.travado===true)return true;
- try{if(localStorage.getItem(c+"-travado")==="1")return true}catch(e){}}return false}
-function sessaoOk(){for(var i=0;i<CODIGOS.length;i++){var s=ls("mk-sessao-"+CODIGOS[i]);
- if(s&&s.nome&&s.exp&&Date.now()<s.exp)return true}return false}
-function clienteContrato(){try{return new URLSearchParams(location.search).has("contrato")}catch(e){return /[?&]contrato=/.test(location.search)}}
-function setDisp(el,v){if(el&&el.style.display!==v)el.style.display=v}
-function vis(el){return !!el&&el.style.display!=="none"}
-function destravarCampos(){
- var sel="#mk-gate input,#mk-gate button,input[type=password],input[autocomplete=username],input[autocomplete=current-password],input[id*=login i],input[id*=senha i],input[id*=user i],input[id*=pass i]";
- try{Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){
-  if(el.disabled)el.disabled=false;
-  if(el.readOnly)el.readOnly=false;
-  el.removeAttribute("disabled");el.removeAttribute("readonly");
-  if(el.style.pointerEvents!=="auto")el.style.pointerEvents="auto";
-  if(el.style.touchAction!=="manipulation")el.style.touchAction="manipulation";
-  el.style.position="relative";el.style.zIndex="3";
- })}catch(e){}
- /* Overlays invisiveis nunca interceptam o toque. */
- ["mkFacePanel","mkFaceToast"].forEach(function(id){var el=document.getElementById(id);
-  if(el&&(el.style.display==="none"||!vis(el)))el.style.pointerEvents="none";});
-}
-function aplicar(){var gate=document.getElementById("mk-gate");
- if(!gate){destravarCampos();return true}
- var check=document.getElementById("mk-gate-check"),locked=document.getElementById("mk-gate-locked"),
- login=document.getElementById("mk-gate-login"),forgot=document.getElementById("mk-gate-forgot");
- if(clienteContrato()){setDisp(gate,"none");return true}
- if(cacheTravado()){setDisp(check,"none");setDisp(login,"none");setDisp(forgot,"none");
-  setDisp(locked,"");setDisp(gate,"");return true}
- if(sessaoOk()){setDisp(gate,"none");return true}
- if(vis(check)){setDisp(check,"none");
-  if(login){setDisp(login,"");setDisp(gate,"")}else setDisp(gate,"none");}
- destravarCampos();
- return !vis(check);
-}
-var pronto=false,obs=null;
-function tentar(){if(pronto)return;try{pronto=aplicar()}catch(e){pronto=false}
- if(pronto&&obs){obs.disconnect();obs=null}}
-tentar();
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tentar,{once:true});
-else setTimeout(tentar,0);
-/* Observa apenas mudancas estruturais/classe por ate 4s; sem style (evita
- loop com o facial) e sem intervalo. Desliga assim que o login assenta. */
-try{obs=new MutationObserver(function(){tentar()});
- obs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
- setTimeout(function(){if(obs){obs.disconnect();obs=null}tentar()},4000);}catch(e){}
-/* Toque/clique no campo apenas garante destravado; nao chama focus()
- programatico nem preventDefault, para o teclado abrir naturalmente. */
-["pointerdown","touchstart","click"].forEach(function(ev){
- document.addEventListener(ev,function(e){var t=e.target;
-  if(t&&t.closest&&t.closest("#mk-gate,input[type=password],input[autocomplete=username]"))destravarCampos();
- },{capture:true,passive:true});});
-})();
-</script>
-<style id="mk-login-digitavel-css">
-#mk-gate{pointer-events:auto!important}
-#mk-gate input,#mk-gate button,input[type=password],input[autocomplete="username"],input[autocomplete="current-password"]{pointer-events:auto!important;touch-action:manipulation!important;position:relative;z-index:3}
-#mkFacePanel[style*="display: none"],#mkFacePanel[style*="display:none"],#mkFaceToast[style*="display: none"],#mkFaceToast[style*="display:none"]{pointer-events:none!important}
-</style>
-
-<!-- TRAVA DE LOGIN — Central de Uso MK (Supabase) -->
-<style>
-#mk-gate{position:fixed;inset:0;z-index:2147483647;background:#0b1220;color:#e8ecf4;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
-#mk-gate *{box-sizing:border-box}
-#mk-gate .mk-box{width:100%;max-width:360px;background:#111a2e;border:1px solid #d4af37;border-radius:16px;padding:24px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-#mk-gate h1{font-size:20px;margin:0 0 6px;color:#f5d76e}
-#mk-gate p{font-size:14px;color:#aab4c8;margin:0 0 14px;line-height:1.5}
-#mk-gate input{width:100%;padding:12px;border-radius:10px;border:1px solid #33415e;background:#0a0f1e;color:#fff;font-size:16px;margin-bottom:10px}
-#mk-gate button{width:100%;padding:12px;border-radius:10px;border:none;background:#d4af37;color:#111;font-weight:bold;font-size:16px;cursor:pointer}
-#mk-gate button:disabled{opacity:.5;cursor:not-allowed}
-#mk-gate .mk-link{background:none;border:none;color:#7fb3ff;font-size:13px;cursor:pointer;margin-top:12px;padding:6px;width:auto}
-#mk-gate .mk-err{color:#ff8a8a;font-size:13px;min-height:18px;margin:4px 0 8px}
-#mk-gate .mk-ok{color:#7be495;font-size:13px;min-height:18px;margin:4px 0 8px}
-#mk-gate .mk-logo{font-size:40px;margin-bottom:8px}
-#mk-gate .mk-spin{width:34px;height:34px;border:3px solid #33415e;border-top-color:#d4af37;border-radius:50%;margin:14px auto;animation:mkspin 1s linear infinite}
-@keyframes mkspin{to{transform:rotate(360deg)}}
-</style>
-<div id="mk-gate" role="dialog" aria-label="Acesso restrito">
-  <div title="Versão do sistema" style="position:fixed;top:12px;right:12px;z-index:1;padding:3px 10px;border-radius:9999px;background:#fbbf24;color:#0f172a;border:1px solid #fde68a;font-size:12px;font-weight:900;letter-spacing:.02em">v23</div>
-  <div class="mk-box" id="mk-gate-check">
-    <div class="mk-logo">🔒</div>
-    <h1>Verificando acesso...</h1>
-    <div class="mk-spin"></div>
-    <p>Um momento, conferindo com a Central.</p>
-  </div>
-  <div class="mk-box" id="mk-gate-locked" style="display:none">
-    <div class="mk-logo">⛔</div>
-    <h1>Sistema travado</h1>
-    <p>Este sistema foi travado pelo administrador. Fale com o Claudinho para liberar o acesso.</p>
-  </div>
-  <div class="mk-box" id="mk-gate-login" style="display:none">
-    <div class="mk-logo">🔐</div>
-    <h1>Entrar no sistema</h1>
-    <p>Digite seu login e sua senha para continuar.</p>
-    <input id="mk-gate-user" type="text" placeholder="Login" autocomplete="username" autocapitalize="off">
-    <input id="mk-gate-pass" type="password" placeholder="Senha" autocomplete="current-password">
-    <div class="mk-err" id="mk-gate-err"></div>
-    <button id="mk-gate-btn" type="button">Entrar</button>
-    <button class="mk-link" id="mk-gate-forgot-link" type="button">Esqueci a senha</button>
-  </div>
-  <div class="mk-box" id="mk-gate-forgot" style="display:none">
-    <div class="mk-logo">🔑</div>
-    <h1>Esqueci a senha</h1>
-    <p>Digite seu login e uma nova senha. O administrador precisa aprovar na Central.</p>
-    <input id="mk-gate-fuser" type="text" placeholder="Login" autocomplete="username" autocapitalize="off">
-    <input id="mk-gate-fpass" type="password" placeholder="Nova senha" autocomplete="new-password">
-    <div class="mk-err" id="mk-gate-ferr"></div>
-    <div class="mk-ok" id="mk-gate-fok"></div>
-    <button id="mk-gate-fbtn" type="button">Pedir nova senha</button>
-    <button class="mk-link" id="mk-gate-back-link" type="button">Voltar para o login</button>
-  </div>
-</div>
-<script>
-(function(){
-"use strict";
-var APP = "refeicoes";
-var SB_URL = "https://pxgseazqbdsiqinrosio.supabase.co";
-var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4Z3NlYXpxYmRzaXFpbnJvc2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTMwNzksImV4cCI6MjExMjQ4OTA3OX0.D00byY4-gl_cq_DErYjOj2E335kQTkjDSz4e8VXgTPo";
-var SES_KEY = "mk-sessao-" + APP;
-var TRAVA_KEY = "mk-trava-" + APP;
-var LOGINS_KEY = "mk-logins-" + APP;
-var BLOQ_KEY = "mk-bloq-" + APP;
-var SES_HORAS = 12;
-var MAX_TENT = 5;
-var BLOQ_MIN = 15;
-function $(id){ return document.getElementById(id); }
-function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
-function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
-function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
-function show(id){ ["mk-gate-check","mk-gate-locked","mk-gate-login","mk-gate-forgot"].forEach(function(x){ var el = $(x); if(el) el.style.display = (x === id) ? "" : "none"; }); }
-function liberar(){ var g = $("mk-gate"); if(g) g.style.display = "none"; }
-function headers(){ return { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" }; }
-function fetchTimeout(url, opts, ms){
-  var c = (typeof AbortController !== "undefined") ? new AbortController() : null;
-  var t = null;
-  if(c){ t = setTimeout(function(){ try { c.abort(); } catch(e){} }, ms || 2500); }
-  var o = opts || {};
-  if(c) o.signal = c.signal;
-  return fetch(url, o).then(function(r){ if(t) clearTimeout(t); return r; }, function(e){ if(t) clearTimeout(t); throw e; });
-}
-function sha256hex(str){
-  if(window.crypto && crypto.subtle && crypto.subtle.digest){
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
-      return Array.from(new Uint8Array(buf)).map(function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
-    });
-  }
-  return Promise.reject(new Error("SHA-256 indisponivel"));
-}
-function temSistema(sistemas, codigo){
-  if(!sistemas) return false;
-  return String(sistemas).split(",").map(function(s){ return s.trim(); }).indexOf(codigo) !== -1;
-}
-/* Administrador mestre: admin===true na Central OU login "claudinho"
-   entra em qualquer sistema, independente da lista "sistemas" (e de
-   qualquer restricao de abas). A senha continua obrigatoria. */
-function ehAdminRegistro(registro, login){
-  if(!registro) return false;
-  var l = String(login || registro.login || "").trim().toLowerCase();
-  return registro.admin === true || l === "claudinho";
-}
-/* Busca logins pedindo tambem a coluna "admin". Se a coluna ainda nao
-   existir no banco (erro no select), tenta de novo sem ela: a ausencia
-   da coluna nunca quebra o login. */
-function buscarLogins(caminho, selectComAdmin, selectSemAdmin){
-  return fetchTimeout(SB_URL + caminho + "&select=" + selectComAdmin, { headers: headers() }, 2500)
-    .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
-    .catch(function(){
-      return fetchTimeout(SB_URL + caminho + "&select=" + selectSemAdmin, { headers: headers() }, 2500)
-        .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); });
-    });
-}
-function sessaoValida(){
-  var s = lsGet(SES_KEY);
-  return !!(s && s.nome && s.exp && Date.now() < s.exp);
-}
-function bloqueioAtivo(){
-  var b = lsGet(BLOQ_KEY);
-  if(b && b.ate && Date.now() < b.ate){ return Math.ceil((b.ate - Date.now()) / 60000); }
-  if(b && b.ate && Date.now() >= b.ate){ lsDel(BLOQ_KEY); }
-  return 0;
-}
-function registrarFalha(){
-  var b = lsGet(BLOQ_KEY) || { n: 0, ate: 0 };
-  b.n = (b.n || 0) + 1;
-  if(b.n >= MAX_TENT){ b.ate = Date.now() + BLOQ_MIN * 60000; b.n = 0; }
-  lsSet(BLOQ_KEY, b);
-  return bloqueioAtivo();
-}
-function validarLogin(registro, senhaHash, login){
-  if(!registro) return false;
-  if(registro.ativo !== true) return false;
-  if(!ehAdminRegistro(registro, login) && !temSistema(registro.sistemas, APP)) return false;
-  return String(registro.senha_hash || "") === String(senhaHash || "");
-}
-function entrar(){
-  var mins = bloqueioAtivo();
-  var errEl = $("mk-gate-err");
-  if(mins > 0){ errEl.textContent = "Muitas tentativas erradas. Tente novamente em " + mins + " min."; return; }
-  var login = ($("mk-gate-user").value || "").trim().toLowerCase();
-  var senha = $("mk-gate-pass").value || "";
-  if(!login || !senha){ errEl.textContent = "Digite o login e a senha."; return; }
-  var btn = $("mk-gate-btn");
-  btn.disabled = true; btn.textContent = "Entrando...";
-  errEl.textContent = "";
-  sha256hex(login + "|" + senha).then(function(hash){
-    return buscarLogins("/rest/v1/logins?login=eq." + encodeURIComponent(login),
-        "login,senha_hash,sistemas,ativo,nome,admin",
-        "login,senha_hash,sistemas,ativo,nome")
-      .then(function(rows){
-        var reg = (rows && rows[0]) || null;
-        if(validarLogin(reg, hash, login)){ return { ok: true, nome: reg.nome, admin: ehAdminRegistro(reg, login) }; }
-        return { ok: false };
-      })
-      .catch(function(){
-        var cache = lsGet(LOGINS_KEY) || [];
-        var reg2 = null;
-        for(var i = 0; i < cache.length; i++){ if(cache[i].login === login){ reg2 = cache[i]; break; } }
-        if(reg2 && validarLogin(reg2, hash, login)){ return { ok: true, nome: reg2.nome, admin: ehAdminRegistro(reg2, login), offline: true }; }
-        if(!reg2){ throw new Error("sem-conexao"); }
-        return { ok: false };
-      });
-  }).then(function(res){
-    btn.disabled = false; btn.textContent = "Entrar";
-    if(res && res.ok){
-      lsSet(SES_KEY, { login: login, nome: res.nome, admin: res.admin === true, exp: Date.now() + SES_HORAS * 3600 * 1000 });
-      liberar();
-    } else {
-      var m = registrarFalha();
-      if(m > 0){ errEl.textContent = "Login ou senha errados. Aparelho bloqueado por " + BLOQ_MIN + " minutos."; }
-      else { errEl.textContent = "Login ou senha errados."; }
-    }
-  }).catch(function(e){
-    btn.disabled = false; btn.textContent = "Entrar";
-    if(e && e.message === "sem-conexao"){ errEl.textContent = "Sem internet. Verifique a conexao e tente novamente."; }
-    else { errEl.textContent = "Nao consegui verificar. Tente novamente."; }
-  });
-}
-function pedirReset(){
-  var login = ($("mk-gate-fuser").value || "").trim().toLowerCase();
-  var nova = $("mk-gate-fpass").value || "";
-  var errEl = $("mk-gate-ferr"), okEl = $("mk-gate-fok");
-  errEl.textContent = ""; okEl.textContent = "";
-  if(!login || !nova){ errEl.textContent = "Digite o login e a nova senha."; return; }
-  if(nova.length < 4){ errEl.textContent = "A nova senha precisa ter ao menos 4 caracteres."; return; }
-  var btn = $("mk-gate-fbtn");
-  btn.disabled = true; btn.textContent = "Enviando...";
-  fetchTimeout(SB_URL + "/rest/v1/logins?login=eq." + encodeURIComponent(login) + "&select=login", { headers: headers() }, 2500)
-    .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
-    .then(function(rows){
-      if(!rows || !rows.length){ throw new Error("login-nao-encontrado"); }
-      return sha256hex(login + "|" + nova);
-    })
-    .then(function(hash){
-      return fetchTimeout(SB_URL + "/rest/v1/reset_solicitacoes", { method: "POST", headers: headers(), body: JSON.stringify({ login: login, nova_senha_hash: hash, status: "pendente" }) }, 2500);
-    })
-    .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r; })
-    .then(function(){
-      btn.disabled = false; btn.textContent = "Pedir nova senha";
-      okEl.textContent = "Pedido enviado. O administrador precisa aprovar na Central.";
-    })
-    .catch(function(e){
-      btn.disabled = false; btn.textContent = "Pedir nova senha";
-      if(e && e.message === "login-nao-encontrado"){ errEl.textContent = "Login nao encontrado."; }
-      else { errEl.textContent = "Sem internet ou erro ao enviar. Tente novamente."; }
-    });
-}
-function main(){
-  $("mk-gate-btn").addEventListener("click", entrar);
-  $("mk-gate-user").addEventListener("keydown", function(e){ if(e.key === "Enter"){ $("mk-gate-pass").focus(); } });
-  $("mk-gate-pass").addEventListener("keydown", function(e){ if(e.key === "Enter"){ entrar(); } });
-  $("mk-gate-forgot-link").addEventListener("click", function(){ show("mk-gate-forgot"); });
-  $("mk-gate-back-link").addEventListener("click", function(){ show("mk-gate-login"); });
-  $("mk-gate-fbtn").addEventListener("click", pedirReset);
-  show("mk-gate-check");
-  fetchTimeout(SB_URL + "/rest/v1/sistemas?codigo=eq." + encodeURIComponent(APP) + "&select=travado", { headers: headers() }, 2500)
-    .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
-    .then(function(rows){ return !!(rows && rows[0] && rows[0].travado === true); })
-    .catch(function(){ return null; })
-    .then(function(travado){
-      var cache = lsGet(TRAVA_KEY) || {};
-      if(travado === null){ travado = cache.travado === true; }
-      if(travado === true){
-        lsSet(TRAVA_KEY, { travado: true, temLogin: cache.temLogin === true, ts: Date.now() });
-        show("mk-gate-locked");
-        return;
-      }
-      if(sessaoValida()){ liberar(); return; }
-      return buscarLogins("/rest/v1/logins?ativo=eq.true",
-          "login,senha_hash,sistemas,ativo,nome,admin",
-          "login,senha_hash,sistemas,ativo,nome")
-        .then(function(rows){
-          /* Admin mestre conta como login deste sistema mesmo sem o
-             codigo na lista; a lista (com "admin") vai para o cache
-             offline, para ele entrar sem internet tambem. */
-          var lista = (rows || []).filter(function(x){ return temSistema(x.sistemas, APP) || ehAdminRegistro(x); });
-          var temLogin = lista.length > 0;
-          lsSet(TRAVA_KEY, { travado: false, temLogin: temLogin, ts: Date.now() });
-          if(temLogin){ lsSet(LOGINS_KEY, lista); show("mk-gate-login"); }
-          else { lsDel(LOGINS_KEY); liberar(); }
-        })
-        .catch(function(){
-          var c2 = lsGet(TRAVA_KEY) || {};
-          if(c2.temLogin === true){ show("mk-gate-login"); }
-          else { liberar(); }
-        });
-    })
-    .catch(function(){ liberar(); });
-}
-try { main(); } catch(e){ try { liberar(); } catch(e2){} }
-})();
-</script>
+<!-- v24: Refeições SEM trava e SEM login na abertura (ordem do Claudinho). Entra direto. -->
+<script>try{localStorage.removeItem("mk-trava-refeicoes");localStorage.removeItem("refeicoes-travado");localStorage.removeItem("mk-bloq-refeicoes")}catch(e){}</script>
     <!-- Cabeçalho Principal -->
     <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-lg sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
@@ -523,7 +207,7 @@ try { main(); } catch(e){ try { liberar(); } catch(e2){} }
                 <div>
                     <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight flex items-center gap-2">
                         <span>Controle de Refeições</span>
-                        <span id="seloVersaoTopo" title="Versão do sistema" class="shrink-0 px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] sm:text-xs font-black tracking-wide shadow-sm">v23</span>
+                        <span id="seloVersaoTopo" title="Versão do sistema" class="shrink-0 px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] sm:text-xs font-black tracking-wide shadow-sm">v24</span>
                         <button type="button" id="v4SyncBadge" title="Atualizar agora" onclick="if(window.__refSbCycle)window.__refSbCycle()" class="shrink-0 px-2 py-0.5 rounded-full bg-slate-700 text-slate-100 border border-slate-500 text-[11px] sm:text-xs font-bold tracking-wide shadow-sm cursor-pointer">🔄 Atualizando…</button>
                     </h1>
                     <p class="text-xs text-slate-300">
@@ -1171,7 +855,7 @@ try { main(); } catch(e){ try { liberar(); } catch(e2){} }
     <!-- Sincronização com o banco de dados (Supabase): roda em paralelo
          com o Google Drive, que continua como reserva até testar. -->
     <div id="refSbBar" class="max-w-7xl mx-auto px-4 pb-4 text-center">
-      <span id="refSbStatus" class="text-[11px] text-slate-500"></span> <span class="text-[11px] font-bold text-slate-500">v23</span>
+      <span id="refSbStatus" class="text-[11px] text-slate-500"></span> <span class="text-[11px] font-bold text-slate-500">v24</span>
       <span class="inline-flex gap-3 ml-1">
         <button id="btnRefSbSyncNow" type="button" class="text-[11px] font-bold text-slate-500 hover:text-slate-600 underline cursor-pointer">Sincronizar agora</button>
       </span>
@@ -6602,7 +6286,7 @@ try { main(); } catch(e){ try { liberar(); } catch(e2){} }
       <div class="max-w-lg mx-auto bg-white rounded-2xl shadow p-5 space-y-4">
         <div class="text-center">
           <div class="text-3xl">🍱</div>
-          <h1 class="text-lg font-extrabold text-slate-800">Faça seu pedido <span title="Versão do sistema" class="align-middle px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] font-black">v23</span></h1>
+          <h1 class="text-lg font-extrabold text-slate-800">Faça seu pedido <span title="Versão do sistema" class="align-middle px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] font-black">v24</span></h1>
           <p id="orderPageTitle" class="text-sm text-slate-500">Escolha seu nome e o que você quer comer.</p>
         </div>
         <div id="orderNamesWrap">
@@ -7240,6 +6924,6 @@ body{overflow-anchor:none}
 })();
 </script>
 <script>window.MK_FACE_AUTH={system:"refeicoes-novo",systemName:"Refeições Novo",alwaysShow:false}</script>
-<script src="mk-face-auth.js" defer></script>
+<!-- v24: sem rosto/login na abertura -->
 </body>
 </html>
