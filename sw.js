@@ -1,5 +1,5 @@
 /* Controle de Refeições (novo) — Service Worker v25 */
-var CACHE = "refeicoes-novo-v25";
+var CACHE = "refeicoes-novo-v26";
 var FILES = ["./", "index.html","manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "icon-180.png", "tutorial-refeicoes.mp4"];
 self.addEventListener("install", function (e) {
   e.waitUntil(
