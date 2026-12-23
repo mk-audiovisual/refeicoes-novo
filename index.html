@@ -194,8 +194,8 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
 #simple29 .s29-name.is-selected .s29-name-check{color:#ffffff !important;font-weight:900}
 </style>
 </head>
-<body class="text-slate-800 antialiased pb-16">
-<!-- v24: Refeições SEM trava e SEM login na abertura (ordem do Claudinho). Entra direto. -->
+<body class="text-slate-800 antialiased pb-16 admin29">
+<!-- v25: Refeições SEM SENHA NENHUMA (ordem do Claudinho 23/12/2026): sem trava, sem login e sem senha interna de administrador. Cardápio, nomes e pedidos direto. -->
 <script>try{localStorage.removeItem("mk-trava-refeicoes");localStorage.removeItem("refeicoes-travado");localStorage.removeItem("mk-bloq-refeicoes")}catch(e){}</script>
     <!-- Cabeçalho Principal -->
     <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-lg sticky top-0 z-30">
@@ -207,7 +207,7 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
                 <div>
                     <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight flex items-center gap-2">
                         <span>Controle de Refeições</span>
-                        <span id="seloVersaoTopo" title="Versão do sistema" class="shrink-0 px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] sm:text-xs font-black tracking-wide shadow-sm">v24</span>
+                        <span id="seloVersaoTopo" title="Versão do sistema" class="shrink-0 px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] sm:text-xs font-black tracking-wide shadow-sm">v25</span>
                         <button type="button" id="v4SyncBadge" title="Atualizar agora" onclick="if(window.__refSbCycle)window.__refSbCycle()" class="shrink-0 px-2 py-0.5 rounded-full bg-slate-700 text-slate-100 border border-slate-500 text-[11px] sm:text-xs font-bold tracking-wide shadow-sm cursor-pointer">🔄 Atualizando…</button>
                     </h1>
                     <p class="text-xs text-slate-300">
@@ -279,7 +279,7 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
         <img id="s29MenuPhoto" class="w-full rounded-xl mt-3 hidden" alt="Foto do cardápio do dia">
         <div id="s29MenuBody" class="mt-3 space-y-2 text-sm"></div>
         <button type="button" id="editMenuBtnNovo" onclick="openMenuModal()" class="w-full mt-4 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-base shadow-md cursor-pointer">✏️ Editar cardápio</button>
-        <p class="text-[11px] text-slate-500 mt-2 text-center">🔒 Só o administrador muda o cardápio — tocou, pede a senha dele.</p>
+        <p class="text-[11px] text-slate-500 mt-2 text-center">🔓 Sem senha: toque em Editar cardápio para mudar.</p>
       </div>
 
       <div id="s30CafeCard" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 hidden">
@@ -290,8 +290,8 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
           <input id="s30CafeQty" type="number" min="0" step="1" inputmode="numeric" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 outline-none" aria-label="Quantidade do café da manhã">
           <button type="button" class="s30-qty-btn" onclick="s30CafeStep(1)" aria-label="Aumentar café">+</button>
         </div>
-        <button type="button" onclick="s30SaveCafeQty()" class="w-full mt-3 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold cursor-pointer">🔐 Salvar quantidade (administrador)</button>
-        <p class="text-[11px] text-slate-500 mt-2 text-center">Só o administrador altera a quantidade e envia no WhatsApp.</p>
+        <button type="button" onclick="s30SaveCafeQty()" class="w-full mt-3 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold cursor-pointer">✅ Salvar quantidade</button>
+        <p class="text-[11px] text-slate-500 mt-2 text-center">Sem senha: altere a quantidade e envie no WhatsApp direto.</p>
       </div>
 
       <div id="s29OrderBox" class="bg-white rounded-2xl shadow-sm border-2 border-orange-300 p-4 sm:p-5 hidden">
@@ -348,7 +348,7 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
           <button type="button" id="v7AddEmployeeBtn" onclick="v7OpenEmployees('adicionar')" class="py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm cursor-pointer">➕ Adicionar funcionário</button>
           <button type="button" id="v7RemoveEmployeeBtn" onclick="v7OpenEmployees('excluir')" class="py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold shadow-sm cursor-pointer">🗑️ Excluir funcionário</button>
         </div>
-        <p class="text-[11px] text-slate-500 mt-1.5 text-center">🔒 Adicionar ou excluir funcionário: só o administrador, com a senha dele.</p>
+        <p class="text-[11px] text-slate-500 mt-1.5 text-center">🔓 Sem senha: adicionar ou excluir funcionário direto.</p>
         <label class="flex items-center gap-2 mt-3 px-3 py-2.5 rounded-xl border border-sky-200 bg-sky-50 cursor-pointer"><input type="checkbox" id="v8HideVr" onchange="s29RenderNames()" class="w-4 h-4 accent-sky-600"><span class="text-xs font-bold text-sky-800">🎫 Esconder quem já tem VR (não entra na contagem de faltantes)</span></label>
         <input id="s29Search" type="text" oninput="s29RenderNames()" placeholder="Buscar nome..." class="w-full mt-3 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white text-slate-800 outline-none">
         <div id="s29Names" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3"></div>
@@ -360,20 +360,17 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
           <h2 class="text-lg font-extrabold text-slate-800">🧾 Lista de pedidos de hoje</h2>
           <span id="s30TodaySummary" class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold">🍱 0 pedidos</span><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">todo mundo vê</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1">Histórico do dia: café só quantidade; almoço e janta com nome e opção. ✏️ Editar ou 🗑️ excluir um pedido: só o administrador, com a senha dele.</p>
+        <p class="text-xs text-slate-500 mt-1">Histórico do dia: café só quantidade; almoço e janta com nome e opção. ✏️ Editar ou 🗑️ excluir um pedido direto, sem senha.</p>
         <div id="s30TodayList" class="mt-3 space-y-4"></div>
       </div>
 
       <div class="bg-slate-900 rounded-2xl shadow-sm p-4 sm:p-5 text-white">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-extrabold">🔐 Administrador</h2>
-          <span id="s29AdminState" class="text-xs font-bold text-slate-300">Travado</span>
+          <h2 class="text-base font-extrabold">🔓 Administração (sem senha)</h2>
+          <span id="s29AdminState" class="text-xs font-bold text-slate-300">Liberado — sem senha</span>
         </div>
-        <p class="text-xs text-slate-300 mt-1">Cardápio, adicionar/excluir funcionário, WhatsApp, relatório/PDF e apagar pedidos: só com a senha do administrador.</p>
-        <div id="s29AdminLocked" class="mt-3">
-          <button type="button" onclick="s29AskAdmin()" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold cursor-pointer">🔓 Entrar como administrador</button>
-        </div>
-        <div id="s29AdminOpen" class="hidden mt-3 grid grid-cols-2 gap-2">
+        <p class="text-xs text-slate-300 mt-1">Cardápio, adicionar/excluir funcionário, WhatsApp, relatório/PDF e apagar pedidos: tudo liberado, sem senha.</p>
+        <div id="s29AdminOpen" class="mt-3 grid grid-cols-2 gap-2">
           <button type="button" onclick="v7OpenEmployees('adicionar')" class="py-3 rounded-xl bg-white text-slate-900 text-sm font-extrabold cursor-pointer">👥 Funcionários: adicionar / excluir</button>
           <button type="button" onclick="openHousesModal()" class="py-3 rounded-xl bg-white text-slate-900 text-sm font-extrabold cursor-pointer">🏠 Casas 100 / 25</button>
           <button type="button" onclick="s29SeeOrders()" class="py-3 rounded-xl bg-white text-slate-900 text-sm font-extrabold cursor-pointer">🧾 Ver pedidos</button>
@@ -383,11 +380,10 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
           <button type="button" onclick="v9ImportWhatsappHistory()" class="py-3 rounded-xl bg-emerald-600 text-white text-sm font-extrabold cursor-pointer">📥 Importar histórico WhatsApp</button>
           <button type="button" onclick="openClearConfirmModal()" class="py-3 rounded-xl bg-rose-100 text-rose-700 text-sm font-extrabold cursor-pointer">🗑️ Apagar pedidos</button>
           <button type="button" onclick="s29EditRestaurantPhone()" class="py-3 rounded-xl bg-white text-slate-900 text-sm font-extrabold cursor-pointer">☎️ WhatsApp do restaurante</button>
-          <button type="button" onclick="s29LockAdmin()" class="col-span-2 py-3 rounded-xl bg-slate-700 text-white text-sm font-extrabold cursor-pointer">🔒 Travar de novo</button>
         </div>
       </div>
     </section>
-    <button type="button" id="s30AdminBall" title="Administrador" aria-label="Administrador" onclick="s30AdminBall()">🔐</button>
+    <button type="button" id="s30AdminBall" title="Administração liberada, sem senha" aria-label="Administração liberada, sem senha" onclick="s30AdminBall()">🔓</button>
 
     <!-- v6: aviso de nova versao pronta -->
     <div id="v6NovaVersao" role="alert">
@@ -422,20 +418,6 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
         <div class="flex gap-2 pt-1">
           <button type="button" onclick="v3CloseEdit()" class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-700 font-extrabold cursor-pointer">Cancelar</button>
           <button type="button" onclick="v3SaveEdit()" class="flex-1 py-3 rounded-xl bg-orange-600 text-white font-extrabold cursor-pointer">✅ Salvar pedido</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Senha do administrador (v30) -->
-    <div id="s29AdminModal" class="fixed inset-0 bg-slate-900/70 z-[60] hidden items-center justify-center p-4">
-      <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-3">
-        <h3 class="text-base font-extrabold text-slate-800">🔐 Senha do administrador</h3>
-        <p class="text-xs text-slate-500">Digite a senha do administrador para mexer no cardápio, nos pedidos e nos nomes.</p>
-        <input id="s29AdminPass" type="password" autocomplete="current-password" placeholder="Senha do administrador" class="w-full p-3 rounded-xl border border-slate-300 text-base bg-white text-slate-800 outline-none">
-        <p id="s29AdminErr" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-2"></p>
-        <div class="flex gap-2">
-          <button type="button" onclick="s29CloseAdmin()" class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-700 font-extrabold cursor-pointer">Cancelar</button>
-          <button type="button" id="s29AdminBtn" onclick="s29TryAdmin()" class="flex-1 py-3 rounded-xl bg-amber-400 text-slate-900 font-extrabold cursor-pointer">Entrar</button>
         </div>
       </div>
     </div>
@@ -855,7 +837,7 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
     <!-- Sincronização com o banco de dados (Supabase): roda em paralelo
          com o Google Drive, que continua como reserva até testar. -->
     <div id="refSbBar" class="max-w-7xl mx-auto px-4 pb-4 text-center">
-      <span id="refSbStatus" class="text-[11px] text-slate-500"></span> <span class="text-[11px] font-bold text-slate-500">v24</span>
+      <span id="refSbStatus" class="text-[11px] text-slate-500"></span> <span class="text-[11px] font-bold text-slate-500">v25</span>
       <span class="inline-flex gap-3 ml-1">
         <button id="btnRefSbSyncNow" type="button" class="text-[11px] font-bold text-slate-500 hover:text-slate-600 underline cursor-pointer">Sincronizar agora</button>
       </span>
@@ -4469,10 +4451,15 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
   "use strict";
   var SB_URL29 = "https://pxgseazqbdsiqinrosio.supabase.co";
   var SB_KEY29 = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4Z3NlYXpxYmRzaXFpbnJvc2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTMwNzksImV4cCI6MjExMjQ4OTA3OX0.D00byY4-gl_cq_DErYjOj2E335kQTkjDSz4e8VXgTPo";
-  var adminUntil = 0, pendingAction = null;
+  var adminUntil = Infinity, pendingAction = null;
+  /* v25: sem senha nenhuma — limpa bloqueio por tentativas e hash
+     salvos neste aparelho (print dele: bloqueado 15 min). */
+  try { localStorage.removeItem("refeicoes-admin-bloq-v29"); } catch(e){}
+  try { localStorage.removeItem("refeicoes-admin-hash-v29"); } catch(e){}
+  try { document.body.classList.add("admin29"); } catch(e){}
   var selName = "", selDish = "", selSides = {}, selKind = "marmita";
   function $(id){ return document.getElementById(id); }
-  function isAdmin(){ return Date.now() < adminUntil; }
+  function isAdmin(){ return true; } /* v25: liberado, sem senha */
   function mealLabel(m){ return m === "cafe" ? "Café da Manhã" : (m === "janta" ? "Janta" : "Almoço (Marmita)"); }
   function orderedToday(){ try { return ordersToday(appState.activeMeal); } catch(e){ return []; } }
   function hasOrdered(name){ return orderedToday().some(function(o){ return samePerson(o.name, name); }); }
@@ -4543,7 +4530,7 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
     if($("s29AdminLocked")) $("s29AdminLocked").classList.toggle("hidden", open);
     if($("s29AdminOpen")) $("s29AdminOpen").classList.toggle("hidden", !open);
     if($("s29AdminOpen")) $("s29AdminOpen").classList.toggle("grid", open);
-    if($("s29AdminState")) $("s29AdminState").textContent = open ? "Destravado (15 min)" : "Travado";
+    if($("s29AdminState")) $("s29AdminState").textContent = "Liberado — sem senha";
   }
 
   window.s29PickName = function(name){
@@ -4637,86 +4624,15 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
     if(typeof saveRestaurantPhone === "function") saveRestaurantPhone();
   };
 
-  /* ---- senha do administrador ---- */
-  function sha256hex29(str){
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
-      return Array.from(new Uint8Array(buf)).map(function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
-    });
-  }
-  function adminErr(msg){ var e = $("s29AdminErr"); e.textContent = msg; e.classList.remove("hidden"); }
-  window.s29AskAdmin = function(action){
-    if(isAdmin()){ if(action) action(); return; }
-    pendingAction = action || null;
-    $("s29AdminErr").classList.add("hidden");
-    $("s29AdminPass").value = "";
-    var m = $("s29AdminModal"); m.classList.remove("hidden"); m.classList.add("flex");
-    setTimeout(function(){ $("s29AdminPass").focus(); }, 50);
-  };
-  window.s29CloseAdmin = function(){
-    var m = $("s29AdminModal"); m.classList.add("hidden"); m.classList.remove("flex");
-    pendingAction = null;
-  };
-  window.s29LockAdmin = function(){ adminUntil = 0; renderSimple(); showToast("Administrador travado de novo 🔒", "🔒"); };
-  function unlockAdmin(){
-    adminUntil = Date.now() + 15 * 60 * 1000;
-    var m = $("s29AdminModal"); m.classList.add("hidden"); m.classList.remove("flex");
-    renderSimple(); renderAll();
-    showToast("Administrador destravado por 15 minutos 🔓", "🔓");
-    var a = pendingAction; pendingAction = null;
-    if(a) a();
-  }
-  window.s29TryAdmin = function(){
-    var senha = $("s29AdminPass").value || "";
-    if(!senha){ adminErr("Digite a senha do administrador."); return; }
-    var bloq = null;
-    try { bloq = JSON.parse(localStorage.getItem("refeicoes-admin-bloq-v29") || "null"); } catch(e){}
-    if(bloq && bloq.ate && Date.now() < bloq.ate){ adminErr("Muitas tentativas erradas. Tente de novo em " + Math.ceil((bloq.ate - Date.now())/60000) + " min."); return; }
-    var btn = $("s29AdminBtn"); btn.disabled = true; btn.textContent = "Conferindo...";
-    function done(ok, semRede){
-      btn.disabled = false; btn.textContent = "Entrar";
-      if(ok){
-        try { localStorage.removeItem("refeicoes-admin-bloq-v29"); } catch(e){}
-        unlockAdmin();
-      } else if(semRede){
-        adminErr("Sem internet para conferir a senha. Tente de novo quando a internet voltar.");
-      } else {
-        var b = bloq || { n:0, ate:0 }; b.n = (b.n || 0) + 1;
-        if(b.n >= 5){ b.ate = Date.now() + 15 * 60000; b.n = 0; }
-        try { localStorage.setItem("refeicoes-admin-bloq-v29", JSON.stringify(b)); } catch(e){}
-        adminErr("Senha errada.");
-      }
-    }
-    sha256hex29("admin|" + senha).then(function(hashAdmin){
-      var headers = { "apikey": SB_KEY29, "Authorization": "Bearer " + SB_KEY29 };
-      return fetch(SB_URL29 + "/rest/v1/config?chave=eq.admin_hash&select=valor", { headers: headers })
-        .then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); })
-        .then(function(rows){
-          var esperado = rows && rows[0] && rows[0].valor;
-          if(esperado){ try { localStorage.setItem("refeicoes-admin-hash-v29", esperado); } catch(e){} }
-          if(esperado && hashAdmin === esperado) return true;
-          /* reserva: senha do login administrador da Central (claudinho/admin) */
-          var cache = [];
-          try { cache = JSON.parse(localStorage.getItem("mk-logins-refeicoes") || "[]"); } catch(e){}
-          var admins = cache.filter(function(x){ return x && x.ativo === true && (x.admin === true || String(x.login||"").toLowerCase() === "claudinho"); });
-          return Promise.all(admins.map(function(x){
-            return sha256hex29(String(x.login).toLowerCase() + "|" + senha).then(function(h){ return h === x.senha_hash; });
-          })).then(function(rs){ return rs.some(Boolean); });
-        })
-        .catch(function(){
-          var esperado = null;
-          try { esperado = localStorage.getItem("refeicoes-admin-hash-v29"); } catch(e){}
-          if(esperado) return hashAdmin === esperado;
-          throw new Error("sem-rede");
-        });
-    }).then(function(ok){ done(!!ok, false); })
-      .catch(function(){ done(false, true); });
-  };
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Enter" && !$("s29AdminModal").classList.contains("hidden")) s29TryAdmin();
-  });
-  setInterval(function(){ if(adminUntil && !isAdmin()){ adminUntil = 0; renderSimple(); } }, 30000);
+  /* ---- v25: SEM senha de administrador (ordem do Claudinho) ----
+     Modal removido. s29AskAdmin executa a ação direto; nada pede
+     senha, nada bloqueia por tentativas. */
+  window.s29AskAdmin = function(action){ if(action) action(); };
+  window.s29CloseAdmin = function(){ pendingAction = null; };
+  window.s29LockAdmin = function(){ renderSimple(); };
+  window.s29TryAdmin = function(){ renderSimple(); };
 
-  /* ---- travas: sem senha ninguém mexe ---- */
+  /* ---- ações liberadas direto (v25, sem senha) ---- */
   function guard(nome){
     var orig = window[nome];
     if(typeof orig !== "function") return;
@@ -4745,7 +4661,7 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
     var name = (document.getElementById("employeeNameInput").value || "").trim();
     if(!isAdmin() && (editing || (name && hasOrdered(name)))){
       if(event && event.preventDefault) event.preventDefault();
-      showToast((name || "Essa pessoa") + " já pediu nesta refeição. Só o administrador altera.", "⚠️");
+      showToast((name || "Essa pessoa") + " já pediu nesta refeição. Edite ou exclua o pedido na lista de hoje.", "⚠️");
       renderSimple();
       return;
     }
@@ -6149,13 +6065,14 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
       /* Limpa SO sessao/login/administrador deste aparelho. Dado do
          sistema (pedidos/cadastro/cardapio/fila/lapides/cofre) fica. */
       function limparSessao6(){
-        try { if(typeof window.s29LockAdmin === "function") window.s29LockAdmin(); } catch(e){}
-        try { document.body.classList.remove("admin29"); } catch(e){}
+        /* v25: sem senha — sair não trava nada; limpa também o
+           bloqueio antigo por tentativas. */
         ["mk-sessao-refeicoes", "mk-logins-refeicoes",
-         "refeicoes-admin-hash-v29", "refeicoes_drive_token"].forEach(function(k){
+         "refeicoes-admin-hash-v29", "refeicoes-admin-bloq-v29",
+         "refeicoes_drive_token"].forEach(function(k){
           try { localStorage.removeItem(k); } catch(e){}
         });
-        /* Bloqueio por tentativas erradas NAO e limpo (seguranca). */
+        try { document.body.classList.add("admin29"); } catch(e){}
       }
       function apagarCachesRefeicoes(){
         if(!("caches" in window) || !window.caches || !caches.keys) return Promise.resolve(0);
@@ -6286,7 +6203,7 @@ header{box-shadow:0 10px 30px rgba(15,23,42,.35) !important}
       <div class="max-w-lg mx-auto bg-white rounded-2xl shadow p-5 space-y-4">
         <div class="text-center">
           <div class="text-3xl">🍱</div>
-          <h1 class="text-lg font-extrabold text-slate-800">Faça seu pedido <span title="Versão do sistema" class="align-middle px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] font-black">v24</span></h1>
+          <h1 class="text-lg font-extrabold text-slate-800">Faça seu pedido <span title="Versão do sistema" class="align-middle px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 border border-amber-200 text-[11px] font-black">v25</span></h1>
           <p id="orderPageTitle" class="text-sm text-slate-500">Escolha seu nome e o que você quer comer.</p>
         </div>
         <div id="orderNamesWrap">
@@ -6924,6 +6841,6 @@ body{overflow-anchor:none}
 })();
 </script>
 <script>window.MK_FACE_AUTH={system:"refeicoes-novo",systemName:"Refeições Novo",alwaysShow:false}</script>
-<!-- v24: sem rosto/login na abertura -->
+<!-- v25: sem rosto/login/senha -->
 </body>
 </html>
